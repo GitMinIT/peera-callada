@@ -290,7 +290,7 @@ describe('App', () => {
       expect(empty.querySelector('.videos-empty-message')!.textContent)
       .toBe('No one is sharing right now')
       const logo = empty.querySelector('.videos-empty-logo')!
-      expect(logo.getAttribute('src')).toBe('/res/peera-callada.svg')
+      expect(logo.getAttribute('src')).toBe('/res/peera-callada.png')
     })
 
     it('lists users without streams with a disabled checkbox', () => {
