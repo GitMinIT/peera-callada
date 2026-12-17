@@ -48,7 +48,7 @@ func InitConfig(c *Config) {
 func ReadConfig(filenames []string) (c Config, err error) {
 	InitConfig(&c)
 	err = ReadConfigFiles(filenames, &c)
-	ReadConfigFromEnv("PEERCALLS_", &c)
+	ReadConfigFromEnv("PEERACALLADA_", &c)
 
 	return c, errors.Trace(err)
 }

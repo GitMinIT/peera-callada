@@ -1,4 +1,4 @@
-module github.com/peer-calls/peer-calls/v4
+module github.com/GitMinIT/peera-callada/v4
 
 go 1.21
 

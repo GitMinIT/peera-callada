@@ -8,8 +8,8 @@ import { Dispatch, GetState, Store } from '../store'
 import { removeNickname, setNicknames } from './NicknameActions'
 import { pubTrackEvent } from './StreamActions'
 
-const debug = _debug('peercalls')
-const sdpDebug = _debug('peercalls:sdp')
+const debug = _debug('peera-callada')
+const sdpDebug = _debug('peera-callada:sdp')
 
 export interface SocketHandlerOptions {
   socket: ClientSocket

@@ -2,7 +2,7 @@ import { Events, TypedEmitter, SimpleEmitter } from '../emitter'
 import { EventEmitter } from 'events'
 import _debug from 'debug'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 
 export { TypedEmitter }
 

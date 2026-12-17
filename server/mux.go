@@ -9,20 +9,20 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi"
-	"github.com/peer-calls/peer-calls/v4/server/identifiers"
-	"github.com/peer-calls/peer-calls/v4/server/logger"
-	"github.com/peer-calls/peer-calls/v4/server/pubsub"
-	"github.com/peer-calls/peer-calls/v4/server/sfu"
-	"github.com/peer-calls/peer-calls/v4/server/transport"
-	"github.com/peer-calls/peer-calls/v4/server/uuid"
+	"github.com/GitMinIT/peera-callada/v4/server/identifiers"
+	"github.com/GitMinIT/peera-callada/v4/server/logger"
+	"github.com/GitMinIT/peera-callada/v4/server/pubsub"
+	"github.com/GitMinIT/peera-callada/v4/server/sfu"
+	"github.com/GitMinIT/peera-callada/v4/server/transport"
+	"github.com/GitMinIT/peera-callada/v4/server/uuid"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func buildManifest(baseURL string) []byte {
 	b, _ := json.Marshal(map[string]interface{}{
-		"name":             "Peer Calls",
-		"short_name":       "Peer Calls",
+		"name":             "Peera Callada",
+		"short_name":       "Peera Callada",
 		"start_url":        baseURL,
 		"display":          "standalone",
 		"background_color": "#086788",

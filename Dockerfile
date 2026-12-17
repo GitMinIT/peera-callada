@@ -41,14 +41,14 @@ RUN set -ex \
  && go build \
       -ldflags "-X main.GitDescribe=$(git describe --always --tags --dirty)" \
       -mod=readonly \
-      -o peer-calls
+      -o peera-callada
 
 
 FROM scratch
 
-COPY --from=server /src/peer-calls /usr/local/bin/
+COPY --from=server /src/peera-callada /usr/local/bin/
 
 EXPOSE 3000/tcp
 STOPSIGNAL SIGINT
 
-ENTRYPOINT ["/usr/local/bin/peer-calls"]
+ENTRYPOINT ["/usr/local/bin/peera-callada"]

@@ -2,7 +2,7 @@ import _debug from 'debug'
 import { AudioMessage, VUMeter } from './types'
 import { AudioContext, AudioWorkletNode, config, MediaStream } from '../window'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 
 // AudioPipeline holds references to the parts of the audio processing pipeline
 // related to a certain audio track.

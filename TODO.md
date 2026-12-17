@@ -33,7 +33,7 @@ Proposed workaround:
    connections, as the flakey test in udptransport:
 
    ```console
-   PEERCALLS_LOG="**:metadata_transport:trace" go test ./server/udptransport2/ --count=1
+   PEERACALLADA_LOG="**:metadata_transport:trace" go test ./server/udptransport2/ --count=1
    ```
 
    Node1 ServerTransportA connects, sends init

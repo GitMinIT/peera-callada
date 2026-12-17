@@ -6,7 +6,7 @@ import { MediaStream } from '../window'
 import { createBlackVideoTrack } from '../window'
 import { AddLocalStreamPayload, StreamType, StreamTypeCamera, StreamTypeDesktop } from './StreamActions'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 
 export type MediaKind = 'audio' | 'video'
 

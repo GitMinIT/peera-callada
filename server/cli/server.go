@@ -9,10 +9,10 @@ import (
 	"strconv"
 
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server"
-	"github.com/peer-calls/peer-calls/v4/server/command"
-	"github.com/peer-calls/peer-calls/v4/server/logger"
-	"github.com/peer-calls/peer-calls/v4/server/sfu"
+	"github.com/GitMinIT/peera-callada/v4/server"
+	"github.com/GitMinIT/peera-callada/v4/server/command"
+	"github.com/GitMinIT/peera-callada/v4/server/logger"
+	"github.com/GitMinIT/peera-callada/v4/server/sfu"
 	"github.com/spf13/pflag"
 )
 
@@ -85,7 +85,7 @@ func newServerCmd(props Props) *command.Command {
 
 	return command.New(command.Params{
 		Name:         "server",
-		Desc:         "Starts the peer-calls server (default)",
+		Desc:         "Starts the peera-callada server (default)",
 		FlagRegistry: h,
 		Handler:      h,
 		SubCommands:  nil,

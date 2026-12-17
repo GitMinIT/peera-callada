@@ -9,7 +9,7 @@ import { State, Store } from './store'
 import { TextEncoder } from './textcodec'
 import { config } from './window'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 const { peerId } = config
 
 export function createMessagingMiddleware(

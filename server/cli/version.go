@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/peer-calls/peer-calls/v4/server/command"
+	"github.com/GitMinIT/peera-callada/v4/server/command"
 )
 
 type versionHandler struct {
@@ -12,7 +12,7 @@ type versionHandler struct {
 }
 
 func (v *versionHandler) Handle(ctx context.Context, args []string) error {
-	fmt.Println("peer-calls", v.props.Version)
+	fmt.Println("peera-callada", v.props.Version)
 
 	return nil
 }

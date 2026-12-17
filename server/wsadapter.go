@@ -2,8 +2,8 @@ package server
 
 import (
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server/identifiers"
-	"github.com/peer-calls/peer-calls/v4/server/message"
+	"github.com/GitMinIT/peera-callada/v4/server/identifiers"
+	"github.com/GitMinIT/peera-callada/v4/server/message"
 )
 
 type ClientWriter interface {

@@ -7,10 +7,10 @@ import (
 	"time"
 
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server/identifiers"
-	"github.com/peer-calls/peer-calls/v4/server/logger"
-	"github.com/peer-calls/peer-calls/v4/server/message"
-	"github.com/peer-calls/peer-calls/v4/server/multierr"
+	"github.com/GitMinIT/peera-callada/v4/server/identifiers"
+	"github.com/GitMinIT/peera-callada/v4/server/logger"
+	"github.com/GitMinIT/peera-callada/v4/server/message"
+	"github.com/GitMinIT/peera-callada/v4/server/multierr"
 	"nhooyr.io/websocket"
 )
 

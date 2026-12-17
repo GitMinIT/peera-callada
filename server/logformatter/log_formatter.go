@@ -5,10 +5,10 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/peer-calls/peer-calls/v4/server/logger"
+	"github.com/GitMinIT/peera-callada/v4/server/logger"
 )
 
-// LogFormatter adds special peer-calls specific formatting for console output.
+// LogFormatter adds special peera-callada specific formatting for console output.
 type LogFormatter struct {
 }
 

@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/peer-calls/peer-calls/v4/server"
-	"github.com/peer-calls/peer-calls/v4/server/test"
+	"github.com/GitMinIT/peera-callada/v4/server"
+	"github.com/GitMinIT/peera-callada/v4/server/test"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
@@ -31,7 +31,7 @@ func TestReadConfigFiles(t *testing.T) {
 	assert.Equal(t, server.StoreTypeRedis, c.Store.Type)
 	assert.Equal(t, "localhost", c.Store.Redis.Host)
 	assert.Equal(t, 6379, c.Store.Redis.Port)
-	assert.Equal(t, "peercalls", c.Store.Redis.Prefix)
+	assert.Equal(t, "peera-callada", c.Store.Redis.Prefix)
 	assert.Equal(t, 1, len(c.ICEServers))
 	ice := c.ICEServers[0]
 	assert.Equal(t, []string{"stun:stun.l.google.com:19302"}, ice.URLs)
@@ -61,7 +61,7 @@ func TestReadYAML_error(t *testing.T) {
 }
 
 func TestReadFromEnv(t *testing.T) {
-	prefix := "PEERCALLSTEST_"
+	prefix := "PEERACALLADATEST_"
 	defer test.UnsetEnvPrefix(prefix)
 	os.Setenv(prefix+"BASE_URL", "/test")
 	os.Setenv(prefix+"TLS_CERT", "test.pem")
@@ -69,7 +69,7 @@ func TestReadFromEnv(t *testing.T) {
 	os.Setenv(prefix+"STORE_TYPE", "redis")
 	os.Setenv(prefix+"STORE_REDIS_HOST", "localhost")
 	os.Setenv(prefix+"STORE_REDIS_PORT", "6379")
-	os.Setenv(prefix+"STORE_REDIS_PREFIX", "peercalls")
+	os.Setenv(prefix+"STORE_REDIS_PREFIX", "peera-callada")
 	os.Setenv(prefix+"ICE_SERVER_URLS", "stun:stun.l.google.com:19302,stuns:stun.l.google.com:19302")
 	os.Setenv(prefix+"ICE_SERVER_AUTH_TYPE", "secret")
 	os.Setenv(prefix+"ICE_SERVER_USERNAME", "test_user")
@@ -92,7 +92,7 @@ func TestReadFromEnv(t *testing.T) {
 	assert.Equal(t, server.StoreTypeRedis, c.Store.Type)
 	assert.Equal(t, "localhost", c.Store.Redis.Host)
 	assert.Equal(t, 6379, c.Store.Redis.Port)
-	assert.Equal(t, "peercalls", c.Store.Redis.Prefix)
+	assert.Equal(t, "peera-callada", c.Store.Redis.Prefix)
 	assert.Equal(t, 1, len(c.ICEServers))
 	assert.Equal(t, []server.ICEServer{
 		{
@@ -119,7 +119,7 @@ func TestReadFromEnv(t *testing.T) {
 	assert.Equal(t, []string{"127.0.0.1:3005", "127.0.0.1:3006"}, c.Network.SFU.Transport.Nodes)
 
 	t.Run("disable default ICE servers", func(t *testing.T) {
-		prefix := "PEERCALLSTEST_"
+		prefix := "PEERACALLADATEST_"
 		defer test.UnsetEnvPrefix(prefix)
 
 		var c server.Config

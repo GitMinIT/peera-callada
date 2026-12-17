@@ -27,7 +27,7 @@ function convertToSystemMessage(
   action: NotificationAddAction | DebugLogAddAction,
 ): Message {
   return {
-    peerId: '[PeerCalls]',
+    peerId: '[PeeraCallada]',
     message: action.payload.message,
     system: true,
     timestamp: new Date().toLocaleString(),

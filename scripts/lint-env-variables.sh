@@ -3,11 +3,11 @@
 diff \
   <( \
     grep -o '"[A-Z_]\+"' server/configread.go | \
-    grep -v 'PEERCALLS_' | sed 's/^/PEERCALLS_/; s/"//g' | sort | uniq \
+    grep -v 'PEERACALLADA_' | sed 's/^/PEERACALLADA_/; s/"//g' | sort | uniq \
   ) \
   <( \
     grep -o '`[A-Z_]\+`' README.md | \
-    grep -v 'PEERCALLS_LOG' | sed 's/`//g' | sort | uniq \
+    grep -v 'PEERACALLADA_LOG' | sed 's/`//g' | sort | uniq \
   )
 
 exit_code=$?

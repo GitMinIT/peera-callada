@@ -7,11 +7,11 @@ import (
 	"os"
 
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server"
-	"github.com/peer-calls/peer-calls/v4/server/cli"
-	"github.com/peer-calls/peer-calls/v4/server/logformatter"
-	"github.com/peer-calls/peer-calls/v4/server/logger"
-	"github.com/peer-calls/peer-calls/v4/server/multierr"
+	"github.com/GitMinIT/peera-callada/v4/server"
+	"github.com/GitMinIT/peera-callada/v4/server/cli"
+	"github.com/GitMinIT/peera-callada/v4/server/logformatter"
+	"github.com/GitMinIT/peera-callada/v4/server/logger"
+	"github.com/GitMinIT/peera-callada/v4/server/multierr"
 	"github.com/spf13/pflag"
 )
 
@@ -69,7 +69,7 @@ func main() {
 				"":                logger.LevelInfo,
 			}),
 		).
-		WithConfig(logger.NewConfigFromString(os.Getenv("PEERCALLS_LOG"))).
+		WithConfig(logger.NewConfigFromString(os.Getenv("PEERACALLADA_LOG"))).
 		WithFormatter(logformatter.New()).
 		WithNamespaceAppended("main")
 

@@ -1,6 +1,6 @@
 import _debug from 'debug'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 
 export function getBrowserFeatures() {
   const audioWorklets =

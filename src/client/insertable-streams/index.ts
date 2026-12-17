@@ -4,7 +4,7 @@ import { WebWorker } from '../webworker'
 import { config } from '../window'
 
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 const { peerId } = config
 
 interface EncryptStreamEvent {

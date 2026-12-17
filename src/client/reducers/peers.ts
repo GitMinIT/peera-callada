@@ -10,7 +10,7 @@ import { RemoveLocalStreamAction, StreamType } from '../actions/StreamActions'
 import { HangUpAction } from '../actions/CallActions'
 import { insertableStreamsCodec } from '../insertable-streams'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 
 export interface PeerState {
   instance: Peer.Instance

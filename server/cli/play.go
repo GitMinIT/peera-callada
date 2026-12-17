@@ -13,17 +13,17 @@ import (
 	"sync"
 
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server"
-	"github.com/peer-calls/peer-calls/v4/server/cli/play"
-	"github.com/peer-calls/peer-calls/v4/server/codecs"
-	"github.com/peer-calls/peer-calls/v4/server/command"
-	"github.com/peer-calls/peer-calls/v4/server/identifiers"
-	"github.com/peer-calls/peer-calls/v4/server/logger"
-	"github.com/peer-calls/peer-calls/v4/server/message"
-	"github.com/peer-calls/peer-calls/v4/server/multierr"
-	"github.com/peer-calls/peer-calls/v4/server/pionlogger"
-	"github.com/peer-calls/peer-calls/v4/server/transport"
-	"github.com/peer-calls/peer-calls/v4/server/uuid"
+	"github.com/GitMinIT/peera-callada/v4/server"
+	"github.com/GitMinIT/peera-callada/v4/server/cli/play"
+	"github.com/GitMinIT/peera-callada/v4/server/codecs"
+	"github.com/GitMinIT/peera-callada/v4/server/command"
+	"github.com/GitMinIT/peera-callada/v4/server/identifiers"
+	"github.com/GitMinIT/peera-callada/v4/server/logger"
+	"github.com/GitMinIT/peera-callada/v4/server/message"
+	"github.com/GitMinIT/peera-callada/v4/server/multierr"
+	"github.com/GitMinIT/peera-callada/v4/server/pionlogger"
+	"github.com/GitMinIT/peera-callada/v4/server/transport"
+	"github.com/GitMinIT/peera-callada/v4/server/uuid"
 	"github.com/pion/interceptor"
 	"github.com/pion/rtcp"
 	"github.com/pion/webrtc/v3"
@@ -76,7 +76,7 @@ type playHandler struct {
 //
 // Then, run the play command:
 //
-//     peer-calls play \
+//     peera-callada play \
 //       --video-stream 'rtp://127.0.0.1:50000?localrtcpport=50002&pkt_size=1200' \
 //       --video-ssrc 96 \
 //       --video-mime-type video/vp8 \

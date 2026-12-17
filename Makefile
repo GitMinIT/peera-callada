@@ -1,4 +1,4 @@
-BUILD_FLAGS := -ldflags "-X main.GitDescribe=$(shell git describe --always --tags --dirty)" -o peer-calls
+BUILD_FLAGS := -ldflags "-X main.GitDescribe=$(shell git describe --always --tags --dirty)" -o peera-callada
 
 .PHONY: coverage report build build-linux lint lint-env-variables build-assets build-docker
 
@@ -12,7 +12,7 @@ build-assets:
 	npm run build
 
 build-linux-docker:
-	docker run --rm -t -v $(PWD):/app/peer-calls -w /app/peer-calls -e GOOS=linux -e GOARCH=amd64 golang:1.19.5 go build $(BUILD_FLAGS)
+	docker run --rm -t -v $(PWD):/app/peera-callada -w /app/peera-callada -e GOOS=linux -e GOARCH=amd64 golang:1.19.5 go build $(BUILD_FLAGS)
 
 coverage:
 	go test ./... -coverprofile=coverage.out

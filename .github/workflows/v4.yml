@@ -1,6 +1,6 @@
 # This workflow will do a clean install of node and go dependencies, and run the CI scripts
 
-name: Peer Calls CI
+name: Peera Callada CI
 
 on:
   push:
@@ -11,7 +11,7 @@ on:
     branches: [master]
 
 env:
-  IMAGE_NAME: peer-calls
+  IMAGE_NAME: peera-callada
 
 jobs:
   lint:
@@ -90,10 +90,10 @@ jobs:
     - run: mkdir -p build/release
     - run: echo "git_describe=$(git describe --always --tags)" >> $GITHUB_ENV
     - run: echo $git_describe
-    - run: export GOOS=linux GOARCH=amd64; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peercalls.$GOOS.$GOARCH main.go
-    - run: export GOOS=linux GOARCH=arm; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peercalls.$GOOS.$GOARCH main.go
-    - run: export GOOS=darwin GOARCH=amd64; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peercalls.$GOOS.$GOARCH main.go
-    - run: export GOOS=windows GOARCH=amd64; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peercalls.$GOOS.$GOARCH.exe main.go
+    - run: export GOOS=linux GOARCH=amd64; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peera-callada.$GOOS.$GOARCH main.go
+    - run: export GOOS=linux GOARCH=arm; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peera-callada.$GOOS.$GOARCH main.go
+    - run: export GOOS=darwin GOARCH=amd64; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peera-callada.$GOOS.$GOARCH main.go
+    - run: export GOOS=windows GOARCH=amd64; go build -ldflags "-X main.GitDescribe=$git_describe" -o build/release/peera-callada.$GOOS.$GOARCH.exe main.go
     - name: Release
       if: startsWith(github.ref, 'refs/tags/v')
       env:
@@ -112,7 +112,7 @@ jobs:
         if [[ $git_describe =~ alpha|beta ]]; then
           args+=("--prerelease")
         fi
-        gh release create "${args[@]}" --target $GITHUB_SHA --generate-notes --title "PeerCalls $git_describe" "$git_describe" "${assets[@]}"
+        gh release create "${args[@]}" --target $GITHUB_SHA --generate-notes --title "PeeraCallada $git_describe" "$git_describe" "${assets[@]}"
   docker:
     runs-on: ubuntu-latest
     needs:

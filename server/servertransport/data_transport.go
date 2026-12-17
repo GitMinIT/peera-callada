@@ -5,8 +5,8 @@ import (
 	"io"
 
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server/logger"
-	"github.com/peer-calls/peer-calls/v4/server/transport"
+	"github.com/GitMinIT/peera-callada/v4/server/logger"
+	"github.com/GitMinIT/peera-callada/v4/server/transport"
 	"github.com/pion/webrtc/v3"
 )
 

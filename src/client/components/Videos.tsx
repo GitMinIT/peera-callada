@@ -192,8 +192,8 @@ export class Videos extends React.PureComponent<VideosProps, VideosState> {
       <div className='videos-empty' key='videos-empty'>
         <img
           className='videos-empty-logo'
-          src={baseUrl + '/res/peer-calls.svg'}
-          alt='Peer Calls'
+          src={baseUrl + '/res/peera-callada.svg'}
+          alt='Peera Callada'
         />
         <div className='videos-empty-room'>{callId}</div>
         <div className='videos-empty-message'>

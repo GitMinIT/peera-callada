@@ -12,8 +12,8 @@ import * as StreamActions from './StreamActions'
 
 const { peerConfig } = config
 
-const debug = _debug('peercalls')
-const sdpDebug = _debug('peercalls:sdp')
+const debug = _debug('peera-callada')
+const sdpDebug = _debug('peera-callada:sdp')
 
 export interface Peers {
   [id: string]: Peer.Instance

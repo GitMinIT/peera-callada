@@ -2,7 +2,7 @@ import { AnyAction, Middleware } from 'redux'
 import { isPendingAction, ResolvedAction, RejectedAction } from './action'
 import _debug from 'debug'
 
-const debug = _debug('peercalls:async')
+const debug = _debug('peera-callada:async')
 
 export const middleware: Middleware = store => next => (action: AnyAction) => {
   if (!isPendingAction(action)) {

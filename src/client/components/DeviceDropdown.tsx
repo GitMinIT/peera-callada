@@ -14,7 +14,7 @@ import { State, Store } from '../store'
 import { Backdrop } from './Backdrop'
 import { ToolbarButton } from './ToolbarButton'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 
 export interface DeviceDropdownProps {
   className: string

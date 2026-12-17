@@ -10,10 +10,10 @@ import (
 
 	"github.com/go-redis/redis/v7"
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server"
-	"github.com/peer-calls/peer-calls/v4/server/identifiers"
-	"github.com/peer-calls/peer-calls/v4/server/message"
-	"github.com/peer-calls/peer-calls/v4/server/test"
+	"github.com/GitMinIT/peera-callada/v4/server"
+	"github.com/GitMinIT/peera-callada/v4/server/identifiers"
+	"github.com/GitMinIT/peera-callada/v4/server/message"
+	"github.com/GitMinIT/peera-callada/v4/server/test"
 	"github.com/stretchr/testify/assert"
 	"go.uber.org/goleak"
 	"nhooyr.io/websocket"
@@ -48,7 +48,7 @@ func TestRedisAdapter_add_remove_client(t *testing.T) {
 	defer goleak.VerifyNone(t)
 	pub, sub, stop := configureRedis(t)
 	defer stop()
-	adapter1 := server.NewRedisAdapter(test.NewLogger(), pub, sub, "peercalls", room)
+	adapter1 := server.NewRedisAdapter(test.NewLogger(), pub, sub, "peera-callada", room)
 	mockWriter1 := NewMockWriter()
 	defer close(mockWriter1.out)
 
@@ -90,7 +90,7 @@ func TestRedisAdapter_add_remove_client(t *testing.T) {
 
 	assert.Equal(t, serialize(t, message.NewRoomJoin(room, message.RoomJoin{ClientID: client1.ID(), Metadata: "a"})), recv(t, mockWriter1.out))
 
-	adapter2 := server.NewRedisAdapter(test.NewLogger(), pub, sub, "peercalls", room)
+	adapter2 := server.NewRedisAdapter(test.NewLogger(), pub, sub, "peera-callada", room)
 	assert.Nil(t, adapter2.Add(client2))
 	t.Log("waiting for room join message broadcast (2)")
 	assert.Equal(t, serialize(t, message.NewRoomJoin(room, message.RoomJoin{ClientID: client2.ID(), Metadata: "b"})), recv(t, mockWriter1.out))

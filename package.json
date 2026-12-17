@@ -1,18 +1,18 @@
 {
-  "name": "peer-calls",
+  "name": "peera-callada",
   "version": "4.0.0",
   "private": true,
   "description": "Group peer to peer video calls for anybody.",
-  "repository": "https://github.com/peer-calls/peer-calls",
+  "repository": "https://github.com/GitMinIT/peera-callada",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "bin": {
-    "peer-calls": "./lib/index.js"
+    "peera-callada": "./lib/index.js"
   },
   "scripts": {
     "start": "npm run css && npm run js && npm run start:server",
-    "start:server": "PEERCALLS_FS=. go run main.go",
-    "start:sfu": "PEERCALLS_NETWORK_TYPE=sfu go run main.go",
+    "start:server": "PEERACALLADA_FS=. go run main.go",
+    "start:sfu": "PEERACALLADA_NETWORK_TYPE=sfu go run main.go",
     "start:watch": "chastifol [ npm run js:watch ] [ npm run css:watch ] [ npm run start:server ]",
     "prepublishOnly": "npm run build",
     "build": "npm run css && npm run js",

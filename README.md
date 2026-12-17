@@ -1,7 +1,7 @@
-# Peer Calls v4
+# Peera Callada
 
-![Peer Calls CI](https://github.com/peer-calls/peer-calls/workflows/Peer%20Calls%20CI/badge.svg)
-[![Go Report Card](https://goreportcard.com/badge/github.com/peer-calls/peer-calls)](https://goreportcard.com/report/github.com/peer-calls/peer-calls)
+![Peera Callada CI](https://github.com/GitMinIT/peera-callada/workflows/Peera%20Callada%20CI/badge.svg)
+[![Go Report Card](https://goreportcard.com/badge/github.com/GitMinIT/peera-callada)](https://goreportcard.com/report/github.com/GitMinIT/peera-callada)
 
 WebRTC peer to peer calls for everyone. See it live in action at
 [peercalls.com][peer-calls].
@@ -10,7 +10,7 @@ WebRTC peer to peer calls for everyone. See it live in action at
 
 The server has been completely rewriten in Go and all the original
 functionality works. An optional implementation of a Selective Forwarding Unit
-(SFU) is available to make Peer Calls consume less bandwith for user video
+(SFU) is available to make Peera Callada consume less bandwith for user video
 uploads. This wouldn't haven been possible without the awesome
 [pion/webrtc][pion] library.
 
@@ -45,7 +45,7 @@ published on NPM since the server is no longer written in NodeJS.
 - [x] Support RTCP packet Receiver Estimated Maximum Bitrate (REMB)
 - [x] Add handling of other RTCP packets besides NACK, PLI and REMB
 - [x] Add JitterBuffer (experimental, currently without congestion control)
-- [x] Support multiple Peer Calls nodes when using SFU
+- [x] Support multiple Peera Callada nodes when using SFU
 - [x] Add support for passive ICE TCP candidates
 - [x] End-to-End Encryption (E2EE) using Insertable Streams. See [#142](https://github.com/peer-calls/peer-calls/pull/142).
 
@@ -54,7 +54,7 @@ published on NPM since the server is no longer written in NodeJS.
  - [Node.js 18.13][node]
  - [Go 1.19.5][go]
 
-Alternatively, Docker  can be used to run Peer Calls.
+Alternatively, Docker  can be used to run Peera Callada.
 
 [node]: https://nodejs.org
 [go]: https://golang.org/
@@ -84,7 +84,7 @@ See [package.json](package.json) for more information.
 
 ## Download Release
 
-Head to [Releases](https://github.com/peer-calls/peer-calls/releases) and
+Head to [Releases](https://github.com/GitMinIT/peera-callada/releases) and
 download a precompiled version. Currently the binaries for the following
 systems are built automatically:
 
@@ -100,7 +100,7 @@ patch the manifests found within the `deploy/` directory. To deploy the manifest
 without applying any patches, pass the URL to `kubectl`:
 
 ```bash
-kubectl apply -k github.com/peer-calls/peer-calls
+kubectl apply -k github.com/GitMinIT/peera-callada
 ```
 
 ## Using Docker
@@ -109,19 +109,19 @@ The automated builds on Docker Hub now require a subscription, and approval is
 required even for open source projects. We recently switched to using GitHub
 Container Registry instead:
 
-Use the [`ghcr.io/peer-calls/peer-calls`][ghcr] image:
+Use the [`ghcr.io/gitminit/peera-callada`][ghcr] image:
 
 ```bash
-docker run --rm -it -p 3000:3000 ghcr.io/peer-calls/peer-calls:latest
+docker run --rm -it -p 3000:3000 ghcr.io/gitminit/peera-callada:latest
 ```
 
-[ghcr]: https://ghcr.io/peer-calls/peer-calls
+[ghcr]: https://ghcr.io/gitminit/peera-callada
 
 ## Building from Source
 
 ```bash
-git clone https://github.com/peer-calls/peer-calls.git
-cd peer-calls
+git clone https://github.com/GitMinIT/peera-callada.git
+cd peera-callada
 npm install
 
 # for production
@@ -135,10 +135,10 @@ npm run start
 ## Building Docker Image
 
 ```bash
-git clone https://github.com/peer-calls/peer-calls
-cd peer-calls
-docker build -t peer-calls .
-docker run --rm -it -p 3000:3000 peer-calls
+git clone https://github.com/GitMinIT/peera-callada
+cd peera-callada
+docker build -t peera-callada .
+docker run --rm -it -p 3000:3000 peera-callada
 ```
 
 # Configuration
@@ -147,33 +147,33 @@ docker run --rm -it -p 3000:3000 peer-calls
 
 | Variable                             | Type   | Description                                                                  | Default   |
 |--------------------------------------|--------|------------------------------------------------------------------------------|-----------|
-| `PEERCALLS_LOG`                      | csv    | Enables or disables logging for certain modules                              | `-sdp,-ws,-nack,-rtp,-rtcp,-pion:*:trace,-pion:*:debug,-pion:*:info,*` |
-| `PEERCALLS_FS`                       | string | When set to a non-empty value, use the path to find resource files           |           |
-| `PEERCALLS_BASE_URL`                 | string | Base URL of the application                                                  |           |
-| `PEERCALLS_BIND_HOST`                | string | IP to listen to                                                              | `0.0.0.0` |
-| `PEERCALLS_BIND_PORT`                | int    | Port to listen to                                                            | `3000`    |
-| `PEERCALLS_TLS_CERT`                 | string | Path to TLS PEM certificate. If set will enable TLS                          |           |
-| `PEERCALLS_TLS_KEY`                  | string | Path to TLS PEM cert key. If set will enable TLS                             |           |
-| `PEERCALLS_STORE_TYPE`               | string | Can be `memory` or `redis`                                                   | `memory`  |
-| `PEERCALLS_STORE_REDIS_HOST`         | string | Hostname of Redis server                                                     |           |
-| `PEERCALLS_STORE_REDIS_PORT`         | int    | Port of Redis server                                                         |           |
-| `PEERCALLS_STORE_REDIS_PREFIX`       | string | Prefix for Redis keys. Suggestion: `peercalls`                               |           |
-| `PEERCALLS_NETWORK_TYPE`             | string | Can be `mesh` or `sfu`. Setting to SFU will make the server the main peer    | `mesh`    |
-| `PEERCALLS_NETWORK_SFU_INTERFACES`   | csv    | List of interfaces to use for ICE candidates, uses all available when empty  |           |
-| `PEERCALLS_NETWORK_SFU_JITTER_BUFFER`| bool   | Set to `true` to enable the use of Jitter Buffer                             | `false`   |
-| `PEERCALLS_NETWORK_SFU_PROTOCOLS`    | csv    | Can be `udp4`, `udp6`, `tcp4` or `tcp6`                                      | `udp4,udp6` |
-| `PEERCALLS_NETWORK_SFU_TCP_BIND_ADDR`| string | ICE TCP bind address. By default listens on all interfaces.                  |           |
-| `PEERCALLS_NETWORK_SFU_TCP_LISTEN_PORT`| int  | ICE TCP listen port. By default uses a random port.                          | `0`       |
-| `PEERCALLS_NETWORK_SFU_TRANSPORT_LISTEN_ADDR` | string | When set, will listen for external RTP, Data and Metadata UDP streams |           |
-| `PEERCALLS_NETWORK_SFU_TRANSPORT_NODES`| csv    | When set, will transmit media and data to designated `host:port`(s).  |           |
-| `PEERCALLS_NETWORK_SFU_UDP_PORT_MIN` | int    | Defines ICE UDP range start to use for UDP host candidates.                  | `0`       |
-| `PEERCALLS_NETWORK_SFU_UDP_PORT_MAX` | int    | Defines ICE UDP range end to use for UDP host candidates.                    | `0`       |
-| `PEERCALLS_ICE_SERVER_URLS`          | csv    | List of ICE Server URLs                                                      |           |
-| `PEERCALLS_ICE_SERVER_AUTH_TYPE`     | string | Can be empty or `secret` for coturn `static-auth-secret` config option.      |           |
-| `PEERCALLS_ICE_SERVER_SECRET`        | string | Secret for coturn                                                            |           |
-| `PEERCALLS_ICE_SERVER_USERNAME`      | string | Username for coturn                                                          |           |
-| `PEERCALLS_PROMETHEUS_ACCESS_TOKEN`  | string | Access token for prometheus `/metrics` URL                                   |           |
-| `PEERCALLS_FRONTEND_ENCODED_INSERTABLE_STREAMS` | bool | Enable insertable streams                                           | `false`   |
+| `PEERACALLADA_LOG`                      | csv    | Enables or disables logging for certain modules                              | `-sdp,-ws,-nack,-rtp,-rtcp,-pion:*:trace,-pion:*:debug,-pion:*:info,*` |
+| `PEERACALLADA_FS`                       | string | When set to a non-empty value, use the path to find resource files           |           |
+| `PEERACALLADA_BASE_URL`                 | string | Base URL of the application                                                  |           |
+| `PEERACALLADA_BIND_HOST`                | string | IP to listen to                                                              | `0.0.0.0` |
+| `PEERACALLADA_BIND_PORT`                | int    | Port to listen to                                                            | `3000`    |
+| `PEERACALLADA_TLS_CERT`                 | string | Path to TLS PEM certificate. If set will enable TLS                          |           |
+| `PEERACALLADA_TLS_KEY`                  | string | Path to TLS PEM cert key. If set will enable TLS                             |           |
+| `PEERACALLADA_STORE_TYPE`               | string | Can be `memory` or `redis`                                                   | `memory`  |
+| `PEERACALLADA_STORE_REDIS_HOST`         | string | Hostname of Redis server                                                     |           |
+| `PEERACALLADA_STORE_REDIS_PORT`         | int    | Port of Redis server                                                         |           |
+| `PEERACALLADA_STORE_REDIS_PREFIX`       | string | Prefix for Redis keys. Suggestion: `peera-callada`                               |           |
+| `PEERACALLADA_NETWORK_TYPE`             | string | Can be `mesh` or `sfu`. Setting to SFU will make the server the main peer    | `mesh`    |
+| `PEERACALLADA_NETWORK_SFU_INTERFACES`   | csv    | List of interfaces to use for ICE candidates, uses all available when empty  |           |
+| `PEERACALLADA_NETWORK_SFU_JITTER_BUFFER`| bool   | Set to `true` to enable the use of Jitter Buffer                             | `false`   |
+| `PEERACALLADA_NETWORK_SFU_PROTOCOLS`    | csv    | Can be `udp4`, `udp6`, `tcp4` or `tcp6`                                      | `udp4,udp6` |
+| `PEERACALLADA_NETWORK_SFU_TCP_BIND_ADDR`| string | ICE TCP bind address. By default listens on all interfaces.                  |           |
+| `PEERACALLADA_NETWORK_SFU_TCP_LISTEN_PORT`| int  | ICE TCP listen port. By default uses a random port.                          | `0`       |
+| `PEERACALLADA_NETWORK_SFU_TRANSPORT_LISTEN_ADDR` | string | When set, will listen for external RTP, Data and Metadata UDP streams |           |
+| `PEERACALLADA_NETWORK_SFU_TRANSPORT_NODES`| csv    | When set, will transmit media and data to designated `host:port`(s).  |           |
+| `PEERACALLADA_NETWORK_SFU_UDP_PORT_MIN` | int    | Defines ICE UDP range start to use for UDP host candidates.                  | `0`       |
+| `PEERACALLADA_NETWORK_SFU_UDP_PORT_MAX` | int    | Defines ICE UDP range end to use for UDP host candidates.                    | `0`       |
+| `PEERACALLADA_ICE_SERVER_URLS`          | csv    | List of ICE Server URLs                                                      |           |
+| `PEERACALLADA_ICE_SERVER_AUTH_TYPE`     | string | Can be empty or `secret` for coturn `static-auth-secret` config option.      |           |
+| `PEERACALLADA_ICE_SERVER_SECRET`        | string | Secret for coturn                                                            |           |
+| `PEERACALLADA_ICE_SERVER_USERNAME`      | string | Username for coturn                                                          |           |
+| `PEERACALLADA_PROMETHEUS_ACCESS_TOKEN`  | string | Access token for prometheus `/metrics` URL                                   |           |
+| `PEERACALLADA_FRONTEND_ENCODED_INSERTABLE_STREAMS` | bool | Enable insertable streams                                           | `false`   |
 
 The default ICE servers in use are:
 
@@ -203,7 +203,7 @@ ice_servers:
 #  - 'turn:coturn.mydomain.com'
 #  auth_type: secret
 #  auth_secret:
-#    username: "peercalls"
+#    username: "peera-callada"
 #    secret: "some-static-secret"
 # tls:
 #   cert: test.pem
@@ -214,7 +214,7 @@ store:
   # redis:
   #   host: localhost
   #   port: 6379
-  #   prefix: peercalls
+  #   prefix: peera-callada
 network:
   type: mesh
   # type: sfu
@@ -239,8 +239,8 @@ To access the server, go to http://localhost:3000.
 
 Most browsers will prevent access to user media devices if the application is
 accessed from the network (not via 127.0.0.1). If you wish to test your mobile
-devices, you'll have to enable TLS by setting the `PEERCALLS_TLS_CERT` and
-`PEERCALLS_TLS_KEY` environment variables. To generate a self-signed certificate
+devices, you'll have to enable TLS by setting the `PEERACALLADA_TLS_CERT` and
+`PEERACALLADA_TLS_KEY` environment variables. To generate a self-signed certificate
 you can use:
 
 ```
@@ -260,25 +260,25 @@ store:
   redis:
     host: redis-host  # redis host
     port: 6379        # redis port
-    prefix: peercalls # all instances must use the same prefix
+    prefix: peera-callada # all instances must use the same prefix
 ```
 
 # Logging
 
-By default, Peer Calls server will log only basic information. Client-side
+By default, Peera Callada server will log only basic information. Client-side
 logging is disabled by default.
 
-Server-side logs can be configured via the `PEERCALLS_LOG` environment variable. Setting
+Server-side logs can be configured via the `PEERACALLADA_LOG` environment variable. Setting
 it to `*` will enable all server-side logging:
 
-- `PEERCALLS_LOG=*`
+- `PEERACALLADA_LOG=*`
 
 Client-side logs can be configured via `localStorage.DEBUG` and
 `localStorage.LOG` variables:
 
 - Setting `localStorage.log=1` enables logging of Redux actions and state
   changes
-- Setting `localStorage.debug=peercalls,peercalls:*` enables all other
+- Setting `localStorage.debug=peera-callada,peera-callada:*` enables all other
   client-side logging
 
 # Development
@@ -322,26 +322,26 @@ even though UDP connectivity might be possible.
 
 # ICE TCP
 
-Peer Calls supports ICE over TCP as described in RFC6544. Currently only
+Peera Callada supports ICE over TCP as described in RFC6544. Currently only
 passive ICE candidates are supported. This means that users whose ISPs or
 corporate firewalls block UDP packets can use TCP to connect to the SFU. In
 most scenarios, this removes the need to use a TURN server, but this
 functionality is currently experimental and is not enabled by default.
 
-Add the `tcp4` and `tcp6` to your `PEERCALLS_NETWORK_SFU_PROTOCOLS` to enable
+Add the `tcp4` and `tcp6` to your `PEERACALLADA_NETWORK_SFU_PROTOCOLS` to enable
 support for ICE TCP:
 
 ```
-PEERCALLS_NETWORK_TYPE=sfu PEERCALLS_NETWORK_SFU_PROTOCOLS=`udp4,udp6,tcp4,tcp6` peer-calls
+PEERACALLADA_NETWORK_TYPE=sfu PEERACALLADA_NETWORK_SFU_PROTOCOLS=`udp4,udp6,tcp4,tcp6` peera-callada
 ```
 
 To test this functionality, `udp4` and `udp6` network types should be omitted:
 
 ```
-PEERCALLS_NETWORK_TYPE=sfu PEERCALLS_NETWORK_SFU_PROTOCOLS=`tcp4,tcp6` peer-calls
+PEERACALLADA_NETWORK_TYPE=sfu PEERACALLADA_NETWORK_SFU_PROTOCOLS=`tcp4,tcp6` peera-callada
 ```
 
-Please note that in production the `PEERCALLS_NETWORK_SFU_TCP_LISTEN_PORT` should
+Please note that in production the `PEERACALLADA_NETWORK_SFU_TCP_LISTEN_PORT` should
 be specified and external TCP access allowed through the server firewall.
 
 # TURN Server
@@ -379,7 +379,7 @@ connect to your local services from the outside.
 
 Change the `p4ssw0rd`, `realm`  and paths to server certificates.
 
-Use the following configuration for Peer Calls:
+Use the following configuration for Peera Callada:
 
 ```yaml
 iceServers:

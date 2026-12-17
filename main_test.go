@@ -10,13 +10,13 @@ import (
 	"testing"
 	"time"
 
-	"github.com/peer-calls/peer-calls/v4/server/test"
+	"github.com/GitMinIT/peera-callada/v4/server/test"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 )
 
 func TestStartMissingConfig(t *testing.T) {
-	prefix := "PEERCALLS_"
+	prefix := "PEERACALLADA_"
 	defer test.UnsetEnvPrefix(prefix)
 	os.Setenv(prefix+"BIND_PORT", "0")
 	os.Setenv(prefix+"LOG", "-*")
@@ -32,7 +32,7 @@ func TestStartMissingConfig(t *testing.T) {
 }
 
 func TestStartWrongPort(t *testing.T) {
-	prefix := "PEERCALLS_"
+	prefix := "PEERACALLADA_"
 	defer test.UnsetEnvPrefix(prefix)
 	os.Setenv(prefix+"BIND_PORT", "100000")
 	os.Setenv(prefix+"LOG", "-*")
@@ -47,7 +47,7 @@ func TestStartWrongPort(t *testing.T) {
 }
 
 func TestStart(t *testing.T) {
-	prefix := "PEERCALLS_"
+	prefix := "PEERACALLADA_"
 	defer test.UnsetEnvPrefix(prefix)
 
 	l, err := net.ListenTCP("tcp", &net.TCPAddr{

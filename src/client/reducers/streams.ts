@@ -14,7 +14,7 @@ import { PubTrack, PubTrackEvent, TrackEventType, TrackKind } from '../SocketEve
 import { config, createObjectURL, MediaStream, revokeObjectURL } from '../window'
 import { RecordSet, removeChild, setChild } from './recordSet'
 
-const debug = _debug('peercalls')
+const debug = _debug('peera-callada')
 
 export interface StreamsState {
   localStreams: {

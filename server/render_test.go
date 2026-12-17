@@ -7,8 +7,8 @@ import (
 	"testing"
 
 	"github.com/juju/errors"
-	"github.com/peer-calls/peer-calls/v4/server"
-	"github.com/peer-calls/peer-calls/v4/server/test"
+	"github.com/GitMinIT/peera-callada/v4/server"
+	"github.com/GitMinIT/peera-callada/v4/server/test"
 	"github.com/stretchr/testify/assert"
 )
 
