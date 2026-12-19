@@ -75,63 +75,9 @@ footer
       background: #aaf28b
 
 // --- everything below lives inside .app on the call page ---
+// (the join-call media dialog is styled dark-first in _media.sass itself,
+// so it needs no overrides here)
 .app
-
-  // --- join-call media dialog ---
-  .media-container form.media
-    background: rgba(9, 20, 17, 0.7)
-    border: 1px solid rgba(234, 248, 240, 0.16)
-    border-radius: 16px
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5)
-    backdrop-filter: blur(12px)
-    padding: 2rem 1.5rem
-    margin-top: 5vh
-
-    .form-item video
-      background-color: rgba(0, 0, 0, 0.5)
-      border: 1px solid rgba(234, 248, 240, 0.12)
-      border-radius: 12px
-
-    label
-      color: #ff8a3d
-
-    select, input
-      background-color: rgba(5, 12, 10, 0.7)
-      color: $color-text
-      border-bottom: 2px solid rgba(234, 248, 240, 0.25)
-      border-radius: 8px
-
-    input.error
-      border: 2px solid #ff8a3d
-
-    select
-      &:hover
-        background-color: rgba(14, 28, 24, 0.9)
-
-      &:active
-        background-color: rgba(24, 76, 54, 0.9)
-
-    button
-      background: #9bea75
-      border-bottom: 2px solid #184c36
-      color: #0b1f14
-      text-shadow: none
-      border-radius: 10px
-
-      &:hover
-        background: #aaf28b
-
-    a.button-abort
-      background: #dd2c00
-      border-bottom-color: #8f1d00
-      color: #fff
-
-      &:hover
-        background: #f03e12
-
-    .network-info
-      color: $color-fg
-      text-shadow: none
 
   // --- toolbar ---
   .toolbar

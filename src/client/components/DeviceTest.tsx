@@ -18,6 +18,7 @@ export interface DeviceTestState {
   screenError: string | null
   testingScreen: boolean
   playing: boolean
+  soundPlayed: boolean
   heard: boolean | null
   micLevel: number
 }
@@ -48,6 +49,7 @@ extends React.PureComponent<DeviceTestProps, DeviceTestState> {
     screenError: null,
     testingScreen: false,
     playing: false,
+    soundPlayed: false,
     heard: null,
     micLevel: 0,
   }
@@ -139,7 +141,7 @@ extends React.PureComponent<DeviceTestProps, DeviceTestState> {
   // A soft two-note chime (G4 -> C5, triangle wave, gentle envelope) so the
   // speaker test is friendly and calm.
   playTestSound = () => {
-    this.setState({ playing: true, heard: null })
+    this.setState({ playing: true, heard: null, soundPlayed: true })
 
     try {
       const ctx = new AudioContext()
@@ -218,6 +220,7 @@ extends React.PureComponent<DeviceTestProps, DeviceTestState> {
     const {
       heard,
       playing,
+      soundPlayed,
       screenError,
       screenStream,
       testingScreen,
@@ -225,119 +228,133 @@ extends React.PureComponent<DeviceTestProps, DeviceTestState> {
 
     return (
       <div className='device-test'>
-        <div className='device-test-row'>
-          <MdVideocam className='device-test-icon' />
-          <span
-            className={classnames('device-test-status', {
-              ok: video.ok,
-              error: !video.ok,
-            })}
-          >
-            {video.label}
-          </span>
-          {video.ok && <MdCheckCircle className='device-test-check' />}
-        </div>
-
-        <div className='device-test-row'>
-          <MdMic className='device-test-icon' />
-          <span
-            className={classnames('device-test-status', {
-              ok: mic.ok,
-              error: !mic.ok,
-            })}
-          >
-            {mic.label}
-          </span>
-          {mic.ok && <MdCheckCircle className='device-test-check' />}
-        </div>
-
-        {mic.ok && (
-          <div className='device-test-meter'>
-            <div
-              className='device-test-meter-fill'
-              style={{ width: Math.round(this.state.micLevel * 100) + '%' }}
-            />
-            {micLevelOk && <span className='device-test-ok'>level OK</span>}
-          </div>
-        )}
-
-        <div className='device-test-row'>
-          <MdVolumeUp className='device-test-icon' />
-          <button
-            className='device-test-button'
-            disabled={playing}
-            onClick={this.playTestSound}
-            type='button'
-          >
-            {playing ? 'Playing…' : 'Play test sound'}
-          </button>
-          {heard !== null && (
-            <span className='device-test-status ok'>
-              {heard
-                ? 'Great, your speakers work!'
-                : 'No sound? Check your speaker volume.'}
+        <div className='device-test-group'>
+          <div className='device-test-row'>
+            <span className='device-test-icon'>
+              <MdVideocam />
             </span>
+            <span
+              className={classnames('device-test-status', {
+                ok: video.ok,
+                error: !video.ok,
+              })}
+            >
+              {video.label}
+            </span>
+            {video.ok && <MdCheckCircle className='device-test-check' />}
+          </div>
+
+          <div className='device-test-row'>
+            <span className='device-test-icon'>
+              <MdMic />
+            </span>
+            <span
+              className={classnames('device-test-status', {
+                ok: mic.ok,
+                error: !mic.ok,
+              })}
+            >
+              {mic.label}
+            </span>
+            {mic.ok && <MdCheckCircle className='device-test-check' />}
+          </div>
+
+          {mic.ok && (
+            <div className='device-test-meter'>
+              <div
+                className='device-test-meter-fill'
+                style={{ width: Math.round(this.state.micLevel * 100) + '%' }}
+              />
+              {micLevelOk && <span className='device-test-ok'>level OK</span>}
+            </div>
           )}
         </div>
 
-        {!playing && heard === null && (
-          <div className='device-test-row device-test-heard'>
-            <span>Did you hear a soft chime?</span>
+        <div className='device-test-group'>
+          <div className='device-test-row'>
+            <span className='device-test-icon'>
+              <MdVolumeUp />
+            </span>
             <button
               className='device-test-button'
-              onClick={() => this.answerHeard(true)}
+              disabled={playing}
+              onClick={this.playTestSound}
               type='button'
             >
-              Yes
+              {playing ? 'Playing…' : 'Play test sound'}
             </button>
-            <button
-              className='device-test-button'
-              onClick={() => this.answerHeard(false)}
-              type='button'
-            >
-              No
-            </button>
+            {heard !== null && (
+              <span className='device-test-status ok'>
+                {heard
+                  ? 'Great, your speakers work!'
+                  : 'No sound? Check your speaker volume.'}
+              </span>
+            )}
           </div>
-        )}
 
-        <div className='device-test-row'>
-          <MdScreenShare className='device-test-icon' />
-          {!canShareScreen() ? (
-            <button className='device-test-button' disabled type='button'>
-              Screen sharing not supported by this browser
-            </button>
-          ) : screenStream ? (
-            <button
-              className='device-test-button'
-              onClick={this.handleStopScreen}
-              type='button'
-            >
-              <MdStop /> Stop
-            </button>
-          ) : (
-            <button
-              className='device-test-button'
-              disabled={testingScreen}
-              onClick={this.handleTestScreen}
-              type='button'
-            >
-              {testingScreen
-                ? 'Waiting for permission…'
-                : 'Test screen sharing'}
-            </button>
+          {!playing && heard === null && soundPlayed && (
+            <div className='device-test-row device-test-heard'>
+              <span>Did you hear a soft chime?</span>
+              <button
+                className='device-test-button'
+                onClick={() => this.answerHeard(true)}
+                type='button'
+              >
+                Yes
+              </button>
+              <button
+                className='device-test-button device-test-button-ghost'
+                onClick={() => this.answerHeard(false)}
+                type='button'
+              >
+                No
+              </button>
+            </div>
           )}
         </div>
 
-        {screenError && (
-          <div className='device-test-error'>{screenError}</div>
-        )}
-
-        {screenStream && (
-          <div className='device-test-screen'>
-            <VideoSrc srcObject={screenStream} autoPlay muted />
-            <span>Screen preview — this is what others would see</span>
+        <div className='device-test-group'>
+          <div className='device-test-row'>
+            <span className='device-test-icon'>
+              <MdScreenShare />
+            </span>
+            {!canShareScreen() ? (
+              <button className='device-test-button' disabled type='button'>
+                Screen sharing not supported by this browser
+              </button>
+            ) : screenStream ? (
+              <button
+                className='device-test-button'
+                onClick={this.handleStopScreen}
+                type='button'
+              >
+                <MdStop /> Stop
+              </button>
+            ) : (
+              <button
+                className='device-test-button'
+                disabled={testingScreen}
+                onClick={this.handleTestScreen}
+                type='button'
+              >
+                {testingScreen
+                  ? 'Waiting for permission…'
+                  : 'Test screen sharing'}
+              </button>
+            )}
           </div>
-        )}
+
+          {screenError && (
+            <div className='device-test-error'>{screenError}</div>
+          )}
+
+          {screenStream && (
+            <div className='device-test-screen'>
+              <VideoSrc srcObject={screenStream} autoPlay muted />
+              <span>Screen preview — this is what others would see</span>
+            </div>
+          )}
+        </div>
       </div>
     )
   }

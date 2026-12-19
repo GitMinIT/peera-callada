@@ -1,6 +1,6 @@
 import classnames from 'classnames'
 import React from 'react'
-import { MdError } from 'react-icons/md'
+import { MdError, MdExpandMore, MdMic, MdMicOff, MdPerson, MdTune, MdVideocam, MdVideocamOff } from 'react-icons/md'
 import { connect } from 'react-redux'
 import { dial } from '../actions/CallActions'
 import { enumerateDevices, getDeviceId, getMediaStream, MediaDevice, MediaKind, play, setDeviceIdOrDisable, toggleDevice } from '../actions/MediaActions'
@@ -18,7 +18,7 @@ import { Unsupported } from './Unsupported'
 import VideoSrc from './VideoSrc'
 import VUMeter from './VUMeter'
 
-const { network } = config
+const { network, callId } = config
 
 export type MediaProps = MediaState & {
   joinEnabled: boolean
@@ -27,6 +27,7 @@ export type MediaProps = MediaState & {
   visible: boolean
   enumerateDevices: typeof enumerateDevices
   setDeviceId: typeof setDeviceIdOrDisable
+  toggleDevice: typeof toggleDevice
   stream?: LocalStream
   getMediaStream: typeof getMediaStream
   play: typeof play
@@ -169,6 +170,18 @@ extends React.PureComponent<MediaProps, MediaComponentState> {
       deviceId,
     })
   }
+  handleToggleAudio = () => {
+    this.props.toggleDevice({
+      kind: 'audio',
+      enabled: !this.props.audio.enabled,
+    })
+  }
+  handleToggleVideo = () => {
+    this.props.toggleDevice({
+      kind: 'video',
+      enabled: !this.props.video.enabled,
+    })
+  }
   render() {
     const { props } = this
     const { audio, video, stream } = props
@@ -179,26 +192,124 @@ extends React.PureComponent<MediaProps, MediaComponentState> {
 
     return (
       <form className='media' onSubmit={this.handleSubmit}>
-        <div className='form-item'>
+        <div className='media-header'>
+          <h1 className='media-title'>Join Call</h1>
+          <span className='media-room'>{callId}</span>
+        </div>
+
+        <div className='media-preview'>
           <VideoSrc
             srcObject={stream ? stream.stream : null}
             autoPlay
             muted
             mirrored={stream && stream.mirror}
           />
-          <div className='video-footer'>
-            {stream && <VUMeter streamId={stream && stream.streamId} />}
+          {!video.enabled && (
+            <div className='media-preview-off'>
+              <MdVideocamOff />
+              <span>Camera is off</span>
+            </div>
+          )}
+          <div className='media-preview-bar'>
+            <button
+              type='button'
+              className={classnames('media-toggle', { off: !audio.enabled })}
+              onClick={this.handleToggleAudio}
+              title={audio.enabled ? 'Mute microphone' : 'Unmute microphone'}
+            >
+              {audio.enabled ? <MdMic /> : <MdMicOff />}
+            </button>
+            <button
+              type='button'
+              className={classnames('media-toggle', { off: !video.enabled })}
+              onClick={this.handleToggleVideo}
+              title={video.enabled ? 'Turn camera off' : 'Turn camera on'}
+            >
+              {video.enabled ? <MdVideocam /> : <MdVideocamOff />}
+            </button>
+            {stream && <VUMeter streamId={stream.streamId} />}
           </div>
         </div>
-        <div className='form-item'>
+
+        <div className='media-field'>
+          <label className='media-label' htmlFor='video-input'>
+            <MdVideocam className='media-label-icon' />
+            Camera
+          </label>
+          <div className='media-select-wrapper'>
+            <select
+              id='video-input'
+              name='video-input'
+              onChange={this.handleVideoChange}
+              value={videoId}
+              autoComplete='off'
+            >
+              <Options
+                devices={props.devices.video}
+                default={DEVICE_DEFAULT_ID}
+                type='videoinput'
+              />
+            </select>
+          </div>
+        </div>
+
+        <div className='media-field'>
+          <label className='media-label' htmlFor='audio-input'>
+            <MdMic className='media-label-icon' />
+            Microphone
+          </label>
+          <div className='media-select-wrapper'>
+            <select
+              id='audio-input'
+              name='audio-input'
+              onChange={this.handleAudioChange}
+              value={audioId}
+              autoComplete='off'
+            >
+              <Options
+                devices={props.devices.audio}
+                default={DEVICE_DEFAULT_ID}
+                type='audioinput'
+              />
+            </select>
+          </div>
+        </div>
+
+        <div className='media-field'>
+          <label className='media-label' htmlFor='nickname'>
+            <MdPerson className='media-label-icon' />
+            Your name
+          </label>
+          <input
+            required
+            id='nickname'
+            name='nickname'
+            type='text'
+            placeholder='Enter your name'
+            autoFocus
+            onChange={this.handleNicknameChange}
+            value={nickname}
+          />
+        </div>
+
+        <div className='media-test'>
           <button
-            className='button-test-devices'
-            onClick={this.toggleDeviceTest}
             type='button'
+            className='media-test-toggle'
+            onClick={this.toggleDeviceTest}
+            aria-expanded={this.state.testVisible}
           >
-            {this.state.testVisible
-              ? 'Hide device test'
-              : 'Test your devices before joining'}
+            <MdTune className='media-label-icon' />
+            <span>
+              {this.state.testVisible
+                ? 'Hide device check'
+                : 'Device check'}
+            </span>
+            <MdExpandMore
+              className={classnames('media-test-chevron', {
+                open: this.state.testVisible,
+              })}
+            />
           </button>
           {this.state.testVisible && (
             <DeviceTest
@@ -208,57 +319,6 @@ extends React.PureComponent<MediaProps, MediaComponentState> {
             />
           )}
         </div>
-        <div className='form-item'>
-          <label className={classnames({ 'label-error': !nickname })}>
-            Enter your name
-          </label>
-          <input
-            required
-            className={classnames({error: !nickname})}
-            name='nickname'
-            type='text'
-            placeholder='Name'
-            autoFocus
-            onChange={this.handleNicknameChange}
-            value={nickname}
-          />
-        </div>
-
-        <div className='form-item'>
-          <select
-            name='video-input'
-            onChange={this.handleVideoChange}
-            value={videoId}
-            autoComplete='off'
-          >
-            <Options
-              devices={props.devices.video}
-              default={DEVICE_DEFAULT_ID}
-              type='videoinput'
-            />
-          </select>
-        </div>
-
-        <div className='form-item'>
-          <select
-            name='audio-input'
-            onChange={this.handleAudioChange}
-            value={audioId}
-            autoComplete='off'
-          >
-            <Options
-              devices={props.devices.audio}
-              default={DEVICE_DEFAULT_ID}
-              type='audioinput'
-            />
-          </select>
-        </div>
-
-        <button type='submit' disabled={!props.joinEnabled}>
-          Join Call
-        </button>
-
-        <a className="button-abort" href={config.baseUrl || '/'}>Abort</a>
 
         {this.state.error && (
           <Message className='message-error'>
@@ -272,8 +332,17 @@ extends React.PureComponent<MediaProps, MediaComponentState> {
 
         <Unsupported />
 
-        <div className='network-info'>
-          <span>Network: {network}</span>
+        <button
+          type='submit'
+          className='media-join'
+          disabled={!props.joinEnabled}
+        >
+          Join Call
+        </button>
+
+        <div className='media-footer'>
+          <span className='network-info'>{network} network</span>
+          <a className='button-abort' href={config.baseUrl || '/'}>Cancel</a>
         </div>
       </form>
     )
