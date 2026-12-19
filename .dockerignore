@@ -1,6 +1,6 @@
-build/
+build/*
+!build/.gitkeep
 config/local.yaml
 coverage/
 lib/
 node_modules/
-Dockerfile
