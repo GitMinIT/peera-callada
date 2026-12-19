@@ -44,6 +44,8 @@ export interface ToolbarState {
   encrypted: boolean
 }
 
+const HIDE_TIMEOUT_MS = 3000
+
 function canShare(navigator: Navigator): boolean {
   return 'share' in navigator
 }
@@ -54,6 +56,7 @@ export default class Toolbar extends React.PureComponent<
 > {
   encryptionKeyInputRef: React.RefObject<HTMLInputElement>
   supportsInsertableStreams: boolean
+  hideTimeout: ReturnType<typeof setTimeout> | null = null
 
   constructor(props: ToolbarProps) {
     super(props)
@@ -72,11 +75,14 @@ export default class Toolbar extends React.PureComponent<
     this.supportsInsertableStreams = getBrowserFeatures().insertableStreams
   }
   componentDidMount() {
-    document.body.addEventListener('click', this.toggleHidden)
+    document.body.addEventListener('mousemove', this.handleMouseMove)
     screenfull.isEnabled && screenfull.on('change', this.fullscreenChange)
   }
-  componentDidWillUnmount() {
-    document.body.removeEventListener('click', this.toggleHidden)
+  componentWillUnmount() {
+    document.body.removeEventListener('mousemove', this.handleMouseMove)
+    if (this.hideTimeout) {
+      clearTimeout(this.hideTimeout)
+    }
     screenfull.isEnabled && screenfull.off('change', this.fullscreenChange)
   }
   fullscreenChange = () => {
@@ -84,12 +90,16 @@ export default class Toolbar extends React.PureComponent<
       fullScreenEnabled: screenfull.isEnabled && screenfull.isFullscreen,
     })
   }
-  toggleHidden = (e: MouseEvent) => {
-    const t = e.target && (e.target as HTMLElement).tagName
-
-    if (t === 'DIV' || t === 'VIDEO') {
-      this.setState({ hidden: !this.state.hidden })
+  handleMouseMove = () => {
+    if (this.state.hidden) {
+      this.setState({ hidden: false })
     }
+    if (this.hideTimeout) {
+      clearTimeout(this.hideTimeout)
+    }
+    this.hideTimeout = setTimeout(() => {
+      this.setState({ hidden: true })
+    }, HIDE_TIMEOUT_MS)
   }
   handleFullscreenClick = () => {
     if (screenfull.isEnabled) {
